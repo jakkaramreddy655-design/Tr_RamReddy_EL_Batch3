@@ -102,7 +102,7 @@ jobs:
 
       - name: Prepare data and train production model
         env:
-          MLFLOW_TRACKING_URI: file:./mlruns
+          MLFLOW_TRACKING_URI: sqlite:///mlflow.db
           MLFLOW_ARTIFACT_ROOT: ./mlartifacts
         run: |
           python -m src.prepare
