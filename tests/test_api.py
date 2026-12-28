@@ -28,9 +28,10 @@ def client(tmp_path, monkeypatch):
                 "inference_latency_ms": 5.0,
             }
 
+    # Keep API tests independent of the production model artifacts.
+    monkeypatch.setattr("app.main.TicketPredictor", MockPredictor)
+
     with TestClient(app) as test_client:
-        # Override the real predictor after FastAPI lifespan startup
-        app.state.predictor = MockPredictor()
         yield test_client
 
 
